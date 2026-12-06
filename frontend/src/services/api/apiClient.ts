@@ -1,38 +1,68 @@
 /**
  * BOOOK — Production API Client Boundary
  *
- * This module defines the typed HTTP client and endpoint contracts for
- * connecting BOOOK to a real backend service (e.g., REST/GraphQL).
+ * Typed HTTP client prepared for integration with a Node.js + Express +
+ * TypeScript + MongoDB/Mongoose backend using JWT Bearer authentication
+ * and Cloudinary media uploads.
  *
- * Currently, UI state and interactions are powered by `services/mock/`
- * during frontend foundation development. No mock arrays or fallback
- * mutations live inside this file.
+ * Note: No mock data or fake backend implementations live inside `services/api/`.
  */
 
 export interface ApiClientConfig {
   baseUrl: string;
   getAuthToken?: () => string | null;
+  onUnauthorized?: () => void;
 }
 
 export class ApiError extends Error {
   public readonly status: number;
   public readonly code: string;
+  public readonly details?: unknown;
 
-  constructor(message: string, status: number, code = 'API_ERROR') {
+  constructor(message: string, status: number, code = 'API_ERROR', details?: unknown) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.code = code;
+    this.details = details;
   }
 }
+
+const JWT_STORAGE_KEY = 'boook_jwt_token';
+
+export const jwtTokenStorage = {
+  get(): string | null {
+    try {
+      return window.localStorage.getItem(JWT_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  },
+  set(token: string): void {
+    try {
+      window.localStorage.setItem(JWT_STORAGE_KEY, token);
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
+  },
+  clear(): void {
+    try {
+      window.localStorage.removeItem(JWT_STORAGE_KEY);
+    } catch {
+      // Ignore storage access errors
+    }
+  },
+};
 
 export class BoookApiClient {
   private readonly baseUrl: string;
   private readonly getAuthToken?: () => string | null;
+  private readonly onUnauthorized?: () => void;
 
   constructor(config: ApiClientConfig) {
     this.baseUrl = config.baseUrl.replace(/\/$/, '');
     this.getAuthToken = config.getAuthToken;
+    this.onUnauthorized = config.onUnauthorized;
   }
 
   public async request<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -51,11 +81,18 @@ export class BoookApiClient {
     });
 
     if (!response.ok) {
+      if (response.status === 401) {
+        this.onUnauthorized?.();
+      }
       let message = response.statusText || 'Request failed';
       try {
-        const body = (await response.json()) as { message?: string; code?: string };
+        const body = (await response.json()) as {
+          message?: string;
+          code?: string;
+          details?: unknown;
+        };
         if (body.message) message = body.message;
-        throw new ApiError(message, response.status, body.code);
+        throw new ApiError(message, response.status, body.code, body.details);
       } catch (err) {
         if (err instanceof ApiError) throw err;
         throw new ApiError(message, response.status);
@@ -72,5 +109,6 @@ export class BoookApiClient {
 
 export const productionApiClient = new BoookApiClient({
   baseUrl: import.meta.env.VITE_API_BASE_URL ?? '/api/v1',
-  getAuthToken: () => null,
+  getAuthToken: () => jwtTokenStorage.get(),
+  onUnauthorized: () => jwtTokenStorage.clear(),
 });
