@@ -1,0 +1,132 @@
+/* ==========================================================================
+   BOOOK — CENTRALIZED DESIGN TOKENS
+   Editorial Literary Community Visual System
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOR PALETTE
+     ------------------------------------------------------------------------ */
+  --color-bg-primary: #FAF8F3;          /* Warm ivory */
+  --color-bg-secondary: #F1EDE4;        /* Soft cream */
+  --color-bg-elevated: #FFFFFF;         /* Crisp card surface */
+  --color-bg-subtle: #EAE4D8;           /* Hover / inset cream */
+
+  --color-text-primary: #252525;        /* Deep charcoal */
+  --color-text-secondary: #85817B;      /* Muted grey */
+  --color-text-tertiary: #A7A29B;       /* Subtle captions */
+  --color-text-inverse: #FAF8F3;        /* Text on dark/accent */
+
+  --color-accent: #804B50;              /* Muted burgundy */
+  --color-accent-hover: #6C3D42;        /* Deepened burgundy */
+  --color-accent-active: #572F33;       /* Pressed burgundy */
+  --color-accent-soft: #F3E9EA;         /* Soft burgundy tint */
+  --color-accent-border: #D9BFC2;       /* Subtle burgundy border */
+
+  --color-border: #E8E3DA;              /* Warm grey border */
+  --color-border-strong: #D5CEC2;       /* Emphasized border */
+
+  /* Semantic Status Colors (Harmonized with editorial palette) */
+  --color-success: #3E6B52;
+  --color-success-soft: #EAF3EE;
+  --color-warning: #A66E2E;
+  --color-warning-soft: #FBF3E7;
+  --color-danger: #9B3B3E;
+  --color-danger-soft: #F9EBEB;
+  --color-info: #45627A;
+  --color-info-soft: #ECF2F7;
+
+  /* Gold / Rating Star */
+  --color-rating: #B88635;
+  --color-rating-empty: #DDD6C9;
+
+  /* ------------------------------------------------------------------------
+     2. TYPOGRAPHY
+     ------------------------------------------------------------------------ */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;       /* 12px */
+  --text-sm: 0.875rem;      /* 14px */
+  --text-base: 1rem;        /* 16px */
+  --text-lg: 1.125rem;      /* 18px */
+  --text-xl: 1.25rem;       /* 20px */
+  --text-2xl: 1.5rem;       /* 24px */
+  --text-3xl: 1.875rem;     /* 30px */
+  --text-4xl: 2.375rem;     /* 38px */
+  --text-5xl: 3.25rem;      /* 52px */
+
+  /* Line Heights */
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  /* Letter Spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.1em;
+
+  /* ------------------------------------------------------------------------
+     3. SPACING SYSTEM
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+
+  /* ------------------------------------------------------------------------
+     4. BORDER RADIUS
+     ------------------------------------------------------------------------ */
+  --radius-xs: 0.25rem;    /* 4px - subtle book spine sharpness */
+  --radius-sm: 0.375rem;   /* 6px */
+  --radius-md: 0.625rem;   /* 10px */
+  --radius-lg: 0.875rem;   /* 14px */
+  --radius-xl: 1.25rem;    /* 20px */
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------------
+     5. SHADOWS (Warm, tactile paper elevation)
+     ------------------------------------------------------------------------ */
+  --shadow-xs: 0 1px 2px rgba(37, 37, 37, 0.04);
+  --shadow-sm: 0 2px 8px rgba(37, 37, 37, 0.05), 0 1px 2px rgba(37, 37, 37, 0.03);
+  --shadow-md: 0 8px 24px rgba(37, 37, 37, 0.07), 0 2px 6px rgba(37, 37, 37, 0.04);
+  --shadow-lg: 0 16px 40px rgba(37, 37, 37, 0.1), 0 4px 12px rgba(37, 37, 37, 0.05);
+  --shadow-book: 0 10px 24px -6px rgba(37, 37, 37, 0.22), 0 2px 6px rgba(37, 37, 37, 0.08);
+
+  /* ------------------------------------------------------------------------
+     6. LAYOUT & CONTAINER WIDTHS
+     ------------------------------------------------------------------------ */
+  --sidebar-width: 248px;
+  --sidebar-collapsed-width: 80px;
+  --header-height: 68px;
+  --mobile-nav-height: 64px;
+  --container-sm: 640px;
+  --container-md: 860px;
+  --container-lg: 1180px;
+  --container-xl: 1360px;
+
+  /* ------------------------------------------------------------------------
+     7. TRANSITIONS & Z-INDEX
+     ------------------------------------------------------------------------ */
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 380ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-sidebar: 40;
+  --z-dropdown: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+}
